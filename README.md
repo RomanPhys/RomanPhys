@@ -1,55 +1,25 @@
-# Роман Явакаев
+# Roman Yavakaev
 
-Студент 3 курса ФПМИ МФТИ. Machine Learning, Data Science, анализ данных.
+[Русская версия](README.ru.md)
 
-Telegram: [@cloudlector](https://t.me/cloudlector) · iavakaev.rd@phystech.edu
+Third-year CS undergrad at MIPT (Phystech School of Applied Mathematics and Computer Science) and student at the Yandex School of Data Analysis (YSDA).
 
-## Проекты
+Most of my work is on ML for event sequences (bank transactions, clickstreams, behavioral logs) and statistical validation of experiments.
 
-### [Avito - детекция ботов по поведенческим логам](https://github.com/RomanPhys/Avito)
+## Projects
 
-113 признаков из сырых событий внутри суточного окна, градиентный бустинг, валидация по времени.
-`Precision@Recall≥0.7` = **0.839** на скрытом тесте при бейзлайне 0.099. Отдельно разобрал, как
-зрелость пула признака расходится между обучением и инференсом и почему оценка метрики ступенчатая.
-Пять `random_state` дают бит в бит одно значение, а вариация произвольных констант сглаживания даёт
-разброс 0.02.
+- **[life-events](https://github.com/RomanPhys/life-events)** - LightGBM vs GRU vs Transformer (with and without masked-event pretraining) on 15.9M bank transactions from MBD-mini. Used paired customer-level bootstrap to show that the apparent neural gain came from a single product with ~25 test positives, and caught a 3-hour UTC/Moscow timezone cutoff shift.
+- **[Avito](https://github.com/RomanPhys/Avito)** - Bot detection from 24-hour cookie event logs. 99 behavioral features scored 0.839 P@R=0.70 on the hidden test (baseline 0.099). Later explored item-reputation features locally and analyzed why small smoothing tweaks move the fold metric by ~0.02.
+- **[ab-testing-lab](https://github.com/RomanPhys/ab-testing-lab)** - End-to-end A/B testing sandbox: simulated marketplace events in SQLite, SQL metric marts, Python stat tests, and a DataLens dashboard. Checked FPR and power of CUPED and the delta method across 1,000 A/A and 1,000 A/B simulations.
+- **[llm-feature-search](https://github.com/RomanPhys/llm-feature-search)** - Controlled experiment on Rosbank Churn checking whether Claude-suggested transaction features beat random search over the same feature grammar at an equal candidate budget.
+- **[digital-image-processing-analysis](https://github.com/RomanPhys/digital-image-processing-analysis)** - Wiener and Richardson-Lucy deconvolution written from scratch in NumPy/FFT, testing blind regularization (power-law prior, TV + Morozov discrepancy stopping) across 36 blur and noise settings.
 
-### [life-events - прогноз покупки банковских продуктов по транзакциям](https://github.com/RomanPhys/life-events)
+## Research
 
-Датасет MBD от Sber AI Lab, 40 тыс. клиентов и 15.9 млн транзакций. Сравнил LightGBM на 137 агрегатах,
-GRU и трансформер, обученный с нуля и после MLM-предобучения на событиях. Модели сравнивал парным
-бутстрэпом по клиентам. Нейросети бустинг не обошли: по четырём продуктам ROC-AUC **0.802** против
-**0.791**, но весь выигрыш даёт продукт, у которого в тесте около 25 позитивов, а на остальных трёх
-95% CI включает ноль. Предобучение в 3 раза снизило разброс между сидами, а при 5% разметки дало
-+0.035 ROC-AUC на границе значимости.
+Working on how information aggregated across other users affects learned representations of banking and e-commerce event sequences, supervised by Alexey Zaytsev (Skoltech). Manuscript in progress.
 
-### [ab-testing-lab - анализ A/B-экспериментов](https://github.com/RomanPhys/ab-testing-lab)
+## Stack & Contact
 
-SQL-витрины, CUPED с регрессионной корректировкой, дельта-метод для ratio-метрик, дашборд. Методы
-проверены на 2000 Monte Carlo-экспериментов. CUPED снижает дисперсию выручки на **27 %**, наивный тест
-ratio-метрики даёт 13.9 % ложных срабатываний вместо заявленных 5 %, дельта-метод 5.9 %.
+Python, PyTorch, LightGBM, scikit-learn, SQL, NumPy, pandas, SciPy, Git, Jupyter.
 
-### [digital-image-processing-analysis - деконволюция](https://github.com/RomanPhys/digital-image-processing-analysis)
-
-Фильтр Винера и алгоритм Ричардсона-Люси с нуля на NumPy/FFT плюс слепые модификации: степенной
-спектральный prior, останов по принципу невязки Морозова, TV-регуляризация. Обходят классические
-методы с oracle-подбором параметров в **33 случаях из 36**.
-
-## Научная работа
-
-Агрегация внешнего контекста для представлений последовательностей событий, под руководством
-А. А. Зайцева (Сколтех). Статья в подготовке.
-
-## Стек
-
-Python (pandas, NumPy, SciPy, scikit-learn, PyTorch), SQL, C++, Git, Jupyter, LaTeX.
-Градиентный бустинг, feature engineering, валидация на временных данных, A/B-тестирование
-(CUPED, дельта-метод, бутстрэп, MDE), математическая статистика.
-
-## Образование и достижения
-
-МФТИ, ФПМИ, «Информатика и вычислительная техника», 2024-2028.
-Дипломы олимпиад по математике и физике. Золотая медаль по окончании школы.
-ЗФТШ при МФТИ с отличием.
-
-Сканы лежат в папке [`certificates/`](certificates/).
+Email: [iavakaev.rd@phystech.edu](mailto:iavakaev.rd@phystech.edu) | Telegram: [@cloudlector](https://t.me/cloudlector)
